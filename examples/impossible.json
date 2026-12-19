@@ -1,0 +1,5 @@
+{
+  "participants": ["Jo", "Rei", "Lee", "Ari", "Mei", "Kai"],
+  "groups": 2,
+  "avoid": [["Jo","Rei"],["Rei","Lee"],["Jo","Lee"]]
+}

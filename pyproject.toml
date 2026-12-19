@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "faircoil"
+version = "0.1.0"
+description = "Deterministic offline table planning, printable route cards and independent fairness checks"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "FairCoil contributors"}]
+keywords = ["scheduling", "groups", "round-robin", "classroom", "fairness"]
+dependencies = []
+
+[project.scripts]
+faircoil = "faircoil.cli:main"
+
+[tool.setuptools]
+packages = ["faircoil"]
+
+[tool.setuptools.package-data]
+faircoil = ["py.typed"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E4","E7","E9","F","I","B","UP"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true

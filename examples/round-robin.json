@@ -1,0 +1,8 @@
+{
+  "title": "Lightning exchange",
+  "participants": ["Ari","Lee","Alex","Dana","Sam","Jo","Rei"],
+  "group_size": 2,
+  "rounds": 7,
+  "byes": 1,
+  "seed": 17
+}

@@ -1,0 +1,39 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.10', '3.12', '3.14']
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover -s tests -v
+      - run: python -m compileall -q faircoil
+      - run: python -m faircoil verify examples/book-club.json docs/plan.json
+
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - run: python -m pip install ruff mypy build
+      - run: ruff check faircoil tests
+      - run: ruff format --check faircoil tests
+      - run: mypy faircoil
+      - run: python -m build --wheel
+      - run: python -m pip install --no-deps dist/*.whl
+      - run: |
+          cd "$RUNNER_TEMP"
+          faircoil plan "$GITHUB_WORKSPACE/examples/book-club.json" -o smoke.json
+          faircoil verify "$GITHUB_WORKSPACE/examples/book-club.json" smoke.json

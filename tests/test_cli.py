@@ -1,0 +1,139 @@
+"""CLI subprocess and offline document regression tests."""
+
+import csv
+import io
+import json
+import subprocess
+import sys
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest import TestCase
+
+from faircoil import parse, solve
+from faircoil.export import as_csv, as_html, as_json
+
+ROOT = Path(__file__).resolve().parents[1]
+DEMO = ROOT / "examples" / "book-club.json"
+
+
+def cli(*args, data=b""):
+    return subprocess.run(
+        [sys.executable, "-m", "faircoil", *map(str, args)],
+        cwd=ROOT,
+        capture_output=True,
+        input=data,
+        check=False,
+        timeout=15,
+    )
+
+
+class CliTests(TestCase):
+    def test_version(self):
+        self.assertIn(b"faircoil 0.1.0", cli("--version").stdout)
+
+    def test_round_trip_with_overridden_seed(self):
+        plan = cli("plan", "-", "--seed", "-16", data=DEMO.read_bytes())
+        self.assertEqual(plan.returncode, 0, plan.stderr)
+        self.assertEqual(json.loads(plan.stdout)["seed"], -16)
+        result = cli("verify", DEMO, "-", "--seed", "-16", data=plan.stdout)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue(json.loads(result.stdout)["valid"])
+        self.assertEqual(cli("verify", DEMO, "-", data=plan.stdout).returncode, 2)
+
+    def test_reproducible_subprocesses(self):
+        self.assertEqual(cli("plan", DEMO).stdout, cli("plan", DEMO).stdout)
+
+    def test_output_protection(self):
+        with TemporaryDirectory() as folder:
+            target = Path(folder) / "roster.json"
+            original = DEMO.read_bytes()
+            target.write_bytes(original)
+            result = cli("plan", target, "-o", target)
+            self.assertEqual(result.returncode, 2)
+            self.assertIn(b"refusing", result.stderr)
+            self.assertEqual(target.read_bytes(), original)
+
+    def test_file_formats(self):
+        with TemporaryDirectory() as folder:
+            for fmt in ("csv", "json", "html"):
+                target = Path(folder) / ("新排班." + fmt)
+                result = cli("plan", DEMO, "-o", target)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(result.stdout, b"")
+                self.assertEqual(
+                    target.read_bytes().decode("utf-8-sig"),
+                    cli("plan", DEMO, "--format", fmt).stdout.decode(),
+                )
+                if fmt == "csv":
+                    self.assertTrue(target.read_bytes().startswith(b"\xef\xbb\xbf"))
+
+    def test_bom_is_accepted(self):
+        data = b"\xef\xbb\xbf" + DEMO.read_bytes()
+        self.assertEqual(cli("plan", "-", data=data).returncode, 0)
+
+    def test_bad_input_is_readable(self):
+        for data in (b"\xff", b"{{{", b'{"groups":1,"groups":2}', b'{"participants":[true]}'):
+            result = cli("plan", "-", data=data)
+            self.assertEqual(result.returncode, 2)
+            self.assertEqual(result.stdout, b"")
+            self.assertNotIn(b"Traceback", result.stderr)
+            self.assertTrue(result.stderr.startswith(b"faircoil: "))
+
+    def test_unknown_format_rejected(self):
+        result = cli("plan", DEMO, "-o", "invalid.unknown")
+        self.assertEqual(result.returncode, 2)
+
+    def test_infeasible_vs_unknown(self):
+        failed = cli("plan", ROOT / "examples" / "impossible.json")
+        self.assertEqual(failed.returncode, 3)
+        self.assertIn(b"infeasible", failed.stderr)
+        data = json.loads(DEMO.read_bytes())
+        data["node_limit"] = 1
+        unknown = cli("plan", "-", data=json.dumps(data).encode())
+        self.assertEqual(unknown.returncode, 4)
+        self.assertIn(b"feasibility unknown", unknown.stderr)
+
+
+class ExportTests(TestCase):
+    def test_html_escapes_all_user_fields(self):
+        e = parse(
+            {
+                "title": "</title><script>",
+                "groups": 1,
+                "participants": [
+                    {"id": "<script>", "name": "<b>&"},
+                    {"id": "second", "name": "<b>&"},
+                ],
+            }
+        )
+        page = as_html(solve(e))
+        self.assertNotIn("<script>", page)
+        self.assertNotIn("<b>&", page)
+        self.assertIn("&lt;script&gt;", page)
+        self.assertIn("second", page)
+        self.assertIn("default-src 'none'", page)
+        self.assertNotIn("https://", page)
+
+    def test_csv_quotes_and_spreadsheet_guard(self):
+        e = parse({"participants": [{"id": "=9", "name": "@alert"}, '林,"兰"', "+1"], "groups": 1})
+        doc = solve(e)
+        rows = list(csv.DictReader(io.StringIO(as_csv(doc))))
+        self.assertEqual(rows[0]["id"], "'=9")
+        self.assertEqual(rows[0]["name"], "'@alert")
+        self.assertEqual(rows[1]["name"], '林,"兰"')
+        self.assertEqual(rows[2]["id"], "'+1")
+        self.assertEqual(json.loads(as_json(doc))["participants"]["=9"], "@alert")
+
+    def test_demo_artifacts_match_json(self):
+        from faircoil import verify
+
+        doc = json.loads((ROOT / "docs" / "plan.json").read_bytes())
+        event = parse(json.loads(DEMO.read_bytes()))
+        metrics = verify(event, doc)
+        self.assertEqual(metrics["new_pairs"], 48)
+        self.assertEqual(metrics["repeat_meetings"], 0)
+        self.assertEqual(as_html(doc), (ROOT / "docs" / "print.html").read_text(encoding="utf8"))
+        self.assertEqual(
+            as_csv(doc), (ROOT / "docs" / "assignments.csv").read_bytes().decode("utf-8-sig")
+        )
+        self.assertEqual(len(list(csv.DictReader(io.StringIO(as_csv(doc))))), 56)

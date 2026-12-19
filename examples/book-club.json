@@ -1,0 +1,25 @@
+{
+  "title": "海风读书会 · 冬日漂流",
+  "participants": [
+    {"id":"q", "name":"秦月"},
+    {"id":"l", "name":"林禾"},
+    {"id":"a", "name":"Ada"},
+    {"id":"s", "name":"沈棠"},
+    {"id":"w", "name":"闻溪"},
+    {"id":"r", "name":"Ravi"},
+    {"id":"e", "name":"Eli"},
+    {"id":"y", "name":"余笙"},
+    {"id":"j", "name":"季舟"},
+    {"id":"m", "name":"Mina"},
+    {"id":"n", "name":"宁夏"},
+    {"id":"x", "name":"夏槐"},
+    {"id":"b", "name":"白露"},
+    {"id":"c", "name":"陈安"}
+  ],
+  "rounds": 4,
+  "group_size": 3,
+  "byes": 2,
+  "seed": 42,
+  "avoid": [["q","s"],["w","l"]],
+  "history": [["y","a",2],["e","m",1],["j","r",3]]
+}

@@ -1,0 +1,227 @@
+{
+  "format": "faircoil.plan.v1",
+  "title": "海风读书会 · 冬日漂流",
+  "seed": 42,
+  "method": "heuristic",
+  "participants": {
+    "q": "秦月",
+    "l": "林禾",
+    "a": "Ada",
+    "s": "沈棠",
+    "w": "闻溪",
+    "r": "Ravi",
+    "e": "Eli",
+    "y": "余笙",
+    "j": "季舟",
+    "m": "Mina",
+    "n": "宁夏",
+    "x": "夏槐",
+    "b": "白露",
+    "c": "陈安"
+  },
+  "table_sizes": [
+    3,
+    3,
+    3,
+    3
+  ],
+  "rounds": [
+    {
+      "groups": [
+        [
+          "a",
+          "s",
+          "w"
+        ],
+        [
+          "q",
+          "l",
+          "e"
+        ],
+        [
+          "r",
+          "y",
+          "c"
+        ],
+        [
+          "m",
+          "n",
+          "x"
+        ]
+      ],
+      "byes": [
+        "j",
+        "b"
+      ]
+    },
+    {
+      "groups": [
+        [
+          "l",
+          "s",
+          "r"
+        ],
+        [
+          "w",
+          "x",
+          "b"
+        ],
+        [
+          "y",
+          "j",
+          "m"
+        ],
+        [
+          "a",
+          "e",
+          "c"
+        ]
+      ],
+      "byes": [
+        "q",
+        "n"
+      ]
+    },
+    {
+      "groups": [
+        [
+          "w",
+          "j",
+          "c"
+        ],
+        [
+          "l",
+          "y",
+          "b"
+        ],
+        [
+          "s",
+          "e",
+          "n"
+        ],
+        [
+          "q",
+          "a",
+          "x"
+        ]
+      ],
+      "byes": [
+        "r",
+        "m"
+      ]
+    },
+    {
+      "groups": [
+        [
+          "q",
+          "w",
+          "y"
+        ],
+        [
+          "e",
+          "j",
+          "b"
+        ],
+        [
+          "s",
+          "m",
+          "c"
+        ],
+        [
+          "a",
+          "r",
+          "n"
+        ]
+      ],
+      "byes": [
+        "l",
+        "x"
+      ]
+    }
+  ],
+  "quality": {
+    "bye_penalty": 0,
+    "pair_penalty": 0,
+    "short_table_penalty": 0,
+    "prior_cost": 0,
+    "pair_meetings": 48,
+    "unique_pairs": 48,
+    "new_pairs": 48,
+    "repeat_meetings": 0,
+    "max_pair_meetings": 1,
+    "bye_spread": 1,
+    "short_table_spread": 0,
+    "by_person": {
+      "q": {
+        "byes": 1,
+        "short_tables": 0,
+        "distinct_partners": 6
+      },
+      "l": {
+        "byes": 1,
+        "short_tables": 0,
+        "distinct_partners": 6
+      },
+      "a": {
+        "byes": 0,
+        "short_tables": 0,
+        "distinct_partners": 8
+      },
+      "s": {
+        "byes": 0,
+        "short_tables": 0,
+        "distinct_partners": 8
+      },
+      "w": {
+        "byes": 0,
+        "short_tables": 0,
+        "distinct_partners": 8
+      },
+      "r": {
+        "byes": 1,
+        "short_tables": 0,
+        "distinct_partners": 6
+      },
+      "e": {
+        "byes": 0,
+        "short_tables": 0,
+        "distinct_partners": 8
+      },
+      "y": {
+        "byes": 0,
+        "short_tables": 0,
+        "distinct_partners": 8
+      },
+      "j": {
+        "byes": 1,
+        "short_tables": 0,
+        "distinct_partners": 6
+      },
+      "m": {
+        "byes": 1,
+        "short_tables": 0,
+        "distinct_partners": 6
+      },
+      "n": {
+        "byes": 1,
+        "short_tables": 0,
+        "distinct_partners": 6
+      },
+      "x": {
+        "byes": 1,
+        "short_tables": 0,
+        "distinct_partners": 6
+      },
+      "b": {
+        "byes": 1,
+        "short_tables": 0,
+        "distinct_partners": 6
+      },
+      "c": {
+        "byes": 0,
+        "short_tables": 0,
+        "distinct_partners": 8
+      }
+    }
+  }
+}

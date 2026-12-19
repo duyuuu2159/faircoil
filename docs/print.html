@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>海风读书会 · 冬日漂流 · FairCoil</title><style>
+:root{--paper:#faf9f3;--ink:#1e302e;--teal:#025f52;--line:#d1d7cc;--accent:#a13f21}
+*{box-sizing:border-box}
+body{margin:0;background:#e8e9df;color:var(--ink);font:16px/1.5 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1100px;margin:auto}
+section{margin:28px 12px;padding:clamp(16px,5vw,56px);background:var(--paper);box-shadow:0 8px 28px #21312b10}
+header,.brand,.row,footer{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+header{border-bottom:2px solid var(--ink);padding-bottom:14px}
+.brand{font-weight:750;font-size:20px;letter-spacing:-.06em}
+small,.index,footer,.steps span{font:600 12px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.08em}
+h1,h2,h3,p{margin:0;overflow-wrap:anywhere}
+h1{font-size:clamp(24px,5vw,46px);letter-spacing:-.03em;line-height:1.2;margin:26px 0 10px}
+.row{margin-bottom:24px;color:var(--teal)}
+h2{font-size:18px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr))}
+article{border:1px solid var(--line);background:white;break-inside:avoid;min-width:0;position:relative}
+article h3{background:#e1ede2;color:var(--teal);display:flex;align-items:center;gap:10px;padding:10px 16px;font-size:17px}
+article h3 b{font-size:28px;line-height:1.2;font-variant-numeric:tabular-nums}
+article h3 small{margin-left:auto}
+ol{list-style:none;padding:4px 16px;margin:0}
+li{display:flex;align-items:baseline;gap:14px;border-top:1px dotted var(--line);padding:10px 0;font-size:19px;font-weight:600;overflow-wrap:anywhere}
+li:first-child{border:none}
+.index{color:#536961;flex:none}
+.bye h3{color:var(--accent);background:#f9e5d7}
+footer{margin-top:24px;border-top:1px solid var(--line);padding-top:12px;color:#435951}
+.routes article{padding:14px;border:1px dashed #82978e}
+.routes h3{padding:0 0 8px;background:none;font-size:20px;display:block}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+.steps div{flex:1 0 42px;text-align:center;padding:6px 2px;border-top:2px solid var(--teal);background:#eff5f1}
+.steps span{display:block;color:#4b6560}
+.steps .off{color:var(--accent);border-color:currentColor;background:#fbece0}
+.steps b{font-size:20px}
+@page{margin:13mm}
+@media print{
+body{background:white;color:black;font-size:10pt}
+main{max-width:none}
+section{background:white;box-shadow:none;margin:0;padding:0;break-before:page}
+section:first-child{break-before:auto}
+.grid{display:block;columns:2;column-gap:5mm}
+article{display:block;width:100%;margin-bottom:4mm;border-color:#82978e}
+article h3{border-bottom:1px solid #82978e}
+.routes h3{border:none;font-size:13pt;line-height:1.15;padding-bottom:1mm}
+.routes article{margin-bottom:2.5mm;padding:2mm}
+.steps div{padding:.6mm;line-height:1.15}
+.steps b{font-size:13pt}
+.steps span{font-size:8pt}
+li{padding:1.6mm 0;font-size:12pt}
+h1{font-size:21pt;margin:4mm 0 1mm}
+.row{margin-bottom:4mm}
+footer{margin-top:4mm}
+header,.row,h1{break-after:avoid}
+}
+</style></head><body><main>
+<section><header><div class="brand"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none">
+<circle cx="12" cy="12" r="9" stroke="#025f52" stroke-width="4"/>
+<circle cx="20" cy="20" r="9" stroke="#a13f21" stroke-width="4"/>
+<path d="M21 12a9 9 0 0 1-9 9" stroke="#025f52" stroke-width="4"/></svg>FairCoil</div>
+        <small>ROUND 01 / 04</small></header><h1>海风读书会 · 冬日漂流</h1>
+        <div class="row"><h2>第 1 轮 · 桌号表</h2><small>4 TABLES / 2 BYES</small></div>
+<div class="grid">
+<article class="table"><h3><b>01</b> 桌 · Table<small>3 人</small></h3><ol>
+<li><span class="index">01</span><span><bdi>Ada</bdi></span></li>
+<li><span class="index">02</span><span><bdi>沈棠</bdi></span></li>
+<li><span class="index">03</span><span><bdi>闻溪</bdi></span></li>
+</ol></article>
+<article class="table"><h3><b>02</b> 桌 · Table<small>3 人</small></h3><ol>
+<li><span class="index">01</span><span><bdi>秦月</bdi></span></li>
+<li><span class="index">02</span><span><bdi>林禾</bdi></span></li>
+<li><span class="index">03</span><span><bdi>Eli</bdi></span></li>
+</ol></article>
+<article class="table"><h3><b>03</b> 桌 · Table<small>3 人</small></h3><ol>
+<li><span class="index">01</span><span><bdi>Ravi</bdi></span></li>
+<li><span class="index">02</span><span><bdi>余笙</bdi></span></li>
+<li><span class="index">03</span><span><bdi>陈安</bdi></span></li>
+</ol></article>
+<article class="table"><h3><b>04</b> 桌 · Table<small>3 人</small></h3><ol>
+<li><span class="index">01</span><span><bdi>Mina</bdi></span></li>
+<li><span class="index">02</span><span><bdi>宁夏</bdi></span></li>
+<li><span class="index">03</span><span><bdi>夏槐</bdi></span></li>
+</ol></article>
+<article class="bye"><h3><b>休</b> 轮空 · Bye<small>2 人</small></h3><ol>
+<li><span class="index">01</span><span><bdi>季舟</bdi></span></li>
+<li><span class="index">02</span><span><bdi>白露</bdi></span></li>
+</ol></article>
+</div>
+<footer><span>FAIRCOIL / 14 PEOPLE</span><span>01 / 05</span></footer></section>
+<section><header><div class="brand"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none">
+<circle cx="12" cy="12" r="9" stroke="#025f52" stroke-width="4"/>
+<circle cx="20" cy="20" r="9" stroke="#a13f21" stroke-width="4"/>
+<path d="M21 12a9 9 0 0 1-9 9" stroke="#025f52" stroke-width="4"/></svg>FairCoil</div>
+        <small>ROUND 02 / 04</small></header><h1>海风读书会 · 冬日漂流</h1>
+        <div class="row"><h2>第 2 轮 · 桌号表</h2><small>4 TABLES / 2 BYES</small></div>
+<div class="grid">
+<article class="table"><h3><b>01</b> 桌 · Table<small>3 人</small></h3><ol>
+<li><span class="index">01</span><span><bdi>林禾</bdi></span></li>
+<li><span class="index">02</span><span><bdi>沈棠</bdi></span></li>
+<li><span class="index">03</span><span><bdi>Ravi</bdi></span></li>
+</ol></article>
+<article class="table"><h3><b>02</b> 桌 · Table<small>3 人</small></h3><ol>
+<li><span class="index">01</span><span><bdi>闻溪</bdi></span></li>
+<li><span class="index">02</span><span><bdi>夏槐</bdi></span></li>
+<li><span class="index">03</span><span><bdi>白露</bdi></span></li>
+</ol></article>
+<article class="table"><h3><b>03</b> 桌 · Table<small>3 人</small></h3><ol>
+<li><span class="index">01</span><span><bdi>余笙</bdi></span></li>
+<li><span class="index">02</span><span><bdi>季舟</bdi></span></li>
+<li><span class="index">03</span><span><bdi>Mina</bdi></span></li>
+</ol></article>
+<article class="table"><h3><b>04</b> 桌 · Table<small>3 人</small></h3><ol>
+<li><span class="index">01</span><span><bdi>Ada</bdi></span></li>
+<li><span class="index">02</span><span><bdi>Eli</bdi></span></li>
+<li><span class="index">03</span><span><bdi>陈安</bdi></span></li>
+</ol></article>
+<article class="bye"><h3><b>休</b> 轮空 · Bye<small>2 人</small></h3><ol>
+<li><span class="index">01</span><span><bdi>秦月</bdi></span></li>
+<li><span class="index">02</span><span><bdi>宁夏</bdi></span></li>
+</ol></article>
+</div>
+<footer><span>FAIRCOIL / 14 PEOPLE</span><span>02 / 05</span></footer></section>
+<section><header><div class="brand"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none">
+<circle cx="12" cy="12" r="9" stroke="#025f52" stroke-width="4"/>
+<circle cx="20" cy="20" r="9" stroke="#a13f21" stroke-width="4"/>
+<path d="M21 12a9 9 0 0 1-9 9" stroke="#025f52" stroke-width="4"/></svg>FairCoil</div>
+        <small>ROUND 03 / 04</small></header><h1>海风读书会 · 冬日漂流</h1>
+        <div class="row"><h2>第 3 轮 · 桌号表</h2><small>4 TABLES / 2 BYES</small></div>
+<div class="grid">
+<article class="table"><h3><b>01</b> 桌 · Table<small>3 人</small></h3><ol>
+<li><span class="index">01</span><span><bdi>闻溪</bdi></span></li>
+<li><span class="index">02</span><span><bdi>季舟</bdi></span></li>
+<li><span class="index">03</span><span><bdi>陈安</bdi></span></li>
+</ol></article>
+<article class="table"><h3><b>02</b> 桌 · Table<small>3 人</small></h3><ol>
+<li><span class="index">01</span><span><bdi>林禾</bdi></span></li>
+<li><span class="index">02</span><span><bdi>余笙</bdi></span></li>
+<li><span class="index">03</span><span><bdi>白露</bdi></span></li>
+</ol></article>
+<article class="table"><h3><b>03</b> 桌 · Table<small>3 人</small></h3><ol>
+<li><span class="index">01</span><span><bdi>沈棠</bdi></span></li>
+<li><span class="index">02</span><span><bdi>Eli</bdi></span></li>
+<li><span class="index">03</span><span><bdi>宁夏</bdi></span></li>
+</ol></article>
+<article class="table"><h3><b>04</b> 桌 · Table<small>3 人</small></h3><ol>
+<li><span class="index">01</span><span><bdi>秦月</bdi></span></li>
+<li><span class="index">02</span><span><bdi>Ada</bdi></span></li>
+<li><span class="index">03</span><span><bdi>夏槐</bdi></span></li>
+</ol></article>
+<article class="bye"><h3><b>休</b> 轮空 · Bye<small>2 人</small></h3><ol>
+<li><span class="index">01</span><span><bdi>Ravi</bdi></span></li>
+<li><span class="index">02</span><span><bdi>Mina</bdi></span></li>
+</ol></article>
+</div>
+<footer><span>FAIRCOIL / 14 PEOPLE</span><span>03 / 05</span></footer></section>
+<section><header><div class="brand"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none">
+<circle cx="12" cy="12" r="9" stroke="#025f52" stroke-width="4"/>
+<circle cx="20" cy="20" r="9" stroke="#a13f21" stroke-width="4"/>
+<path d="M21 12a9 9 0 0 1-9 9" stroke="#025f52" stroke-width="4"/></svg>FairCoil</div>
+        <small>ROUND 04 / 04</small></header><h1>海风读书会 · 冬日漂流</h1>
+        <div class="row"><h2>第 4 轮 · 桌号表</h2><small>4 TABLES / 2 BYES</small></div>
+<div class="grid">
+<article class="table"><h3><b>01</b> 桌 · Table<small>3 人</small></h3><ol>
+<li><span class="index">01</span><span><bdi>秦月</bdi></span></li>
+<li><span class="index">02</span><span><bdi>闻溪</bdi></span></li>
+<li><span class="index">03</span><span><bdi>余笙</bdi></span></li>
+</ol></article>
+<article class="table"><h3><b>02</b> 桌 · Table<small>3 人</small></h3><ol>
+<li><span class="index">01</span><span><bdi>Eli</bdi></span></li>
+<li><span class="index">02</span><span><bdi>季舟</bdi></span></li>
+<li><span class="index">03</span><span><bdi>白露</bdi></span></li>
+</ol></article>
+<article class="table"><h3><b>03</b> 桌 · Table<small>3 人</small></h3><ol>
+<li><span class="index">01</span><span><bdi>沈棠</bdi></span></li>
+<li><span class="index">02</span><span><bdi>Mina</bdi></span></li>
+<li><span class="index">03</span><span><bdi>陈安</bdi></span></li>
+</ol></article>
+<article class="table"><h3><b>04</b> 桌 · Table<small>3 人</small></h3><ol>
+<li><span class="index">01</span><span><bdi>Ada</bdi></span></li>
+<li><span class="index">02</span><span><bdi>Ravi</bdi></span></li>
+<li><span class="index">03</span><span><bdi>宁夏</bdi></span></li>
+</ol></article>
+<article class="bye"><h3><b>休</b> 轮空 · Bye<small>2 人</small></h3><ol>
+<li><span class="index">01</span><span><bdi>林禾</bdi></span></li>
+<li><span class="index">02</span><span><bdi>夏槐</bdi></span></li>
+</ol></article>
+</div>
+<footer><span>FAIRCOIL / 14 PEOPLE</span><span>04 / 05</span></footer></section>
+<section><header><div class="brand"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none">
+<circle cx="12" cy="12" r="9" stroke="#025f52" stroke-width="4"/>
+<circle cx="20" cy="20" r="9" stroke="#a13f21" stroke-width="4"/>
+<path d="M21 12a9 9 0 0 1-9 9" stroke="#025f52" stroke-width="4"/></svg>FairCoil</div>
+        <small>PERSONAL ROUTES</small></header><h1>海风读书会 · 冬日漂流</h1>
+        <div class="row"><h2>个人路线卡 · 沿虚线裁剪</h2><small>R = ROUND / 休 = BYE</small></div>
+<div class="grid routes">
+<article><h3><bdi>秦月</bdi></h3><div class="steps">
+<div class="on"><span>R01</span><b>02</b></div>
+<div class="off"><span>R02</span><b>休</b></div>
+<div class="on"><span>R03</span><b>04</b></div>
+<div class="on"><span>R04</span><b>01</b></div>
+</div></article>
+<article><h3><bdi>林禾</bdi></h3><div class="steps">
+<div class="on"><span>R01</span><b>02</b></div>
+<div class="on"><span>R02</span><b>01</b></div>
+<div class="on"><span>R03</span><b>02</b></div>
+<div class="off"><span>R04</span><b>休</b></div>
+</div></article>
+<article><h3><bdi>Ada</bdi></h3><div class="steps">
+<div class="on"><span>R01</span><b>01</b></div>
+<div class="on"><span>R02</span><b>04</b></div>
+<div class="on"><span>R03</span><b>04</b></div>
+<div class="on"><span>R04</span><b>04</b></div>
+</div></article>
+<article><h3><bdi>沈棠</bdi></h3><div class="steps">
+<div class="on"><span>R01</span><b>01</b></div>
+<div class="on"><span>R02</span><b>01</b></div>
+<div class="on"><span>R03</span><b>03</b></div>
+<div class="on"><span>R04</span><b>03</b></div>
+</div></article>
+<article><h3><bdi>闻溪</bdi></h3><div class="steps">
+<div class="on"><span>R01</span><b>01</b></div>
+<div class="on"><span>R02</span><b>02</b></div>
+<div class="on"><span>R03</span><b>01</b></div>
+<div class="on"><span>R04</span><b>01</b></div>
+</div></article>
+<article><h3><bdi>Ravi</bdi></h3><div class="steps">
+<div class="on"><span>R01</span><b>03</b></div>
+<div class="on"><span>R02</span><b>01</b></div>
+<div class="off"><span>R03</span><b>休</b></div>
+<div class="on"><span>R04</span><b>04</b></div>
+</div></article>
+<article><h3><bdi>Eli</bdi></h3><div class="steps">
+<div class="on"><span>R01</span><b>02</b></div>
+<div class="on"><span>R02</span><b>04</b></div>
+<div class="on"><span>R03</span><b>03</b></div>
+<div class="on"><span>R04</span><b>02</b></div>
+</div></article>
+<article><h3><bdi>余笙</bdi></h3><div class="steps">
+<div class="on"><span>R01</span><b>03</b></div>
+<div class="on"><span>R02</span><b>03</b></div>
+<div class="on"><span>R03</span><b>02</b></div>
+<div class="on"><span>R04</span><b>01</b></div>
+</div></article>
+<article><h3><bdi>季舟</bdi></h3><div class="steps">
+<div class="off"><span>R01</span><b>休</b></div>
+<div class="on"><span>R02</span><b>03</b></div>
+<div class="on"><span>R03</span><b>01</b></div>
+<div class="on"><span>R04</span><b>02</b></div>
+</div></article>
+<article><h3><bdi>Mina</bdi></h3><div class="steps">
+<div class="on"><span>R01</span><b>04</b></div>
+<div class="on"><span>R02</span><b>03</b></div>
+<div class="off"><span>R03</span><b>休</b></div>
+<div class="on"><span>R04</span><b>03</b></div>
+</div></article>
+<article><h3><bdi>宁夏</bdi></h3><div class="steps">
+<div class="on"><span>R01</span><b>04</b></div>
+<div class="off"><span>R02</span><b>休</b></div>
+<div class="on"><span>R03</span><b>03</b></div>
+<div class="on"><span>R04</span><b>04</b></div>
+</div></article>
+<article><h3><bdi>夏槐</bdi></h3><div class="steps">
+<div class="on"><span>R01</span><b>04</b></div>
+<div class="on"><span>R02</span><b>02</b></div>
+<div class="on"><span>R03</span><b>04</b></div>
+<div class="off"><span>R04</span><b>休</b></div>
+</div></article>
+<article><h3><bdi>白露</bdi></h3><div class="steps">
+<div class="off"><span>R01</span><b>休</b></div>
+<div class="on"><span>R02</span><b>02</b></div>
+<div class="on"><span>R03</span><b>02</b></div>
+<div class="on"><span>R04</span><b>02</b></div>
+</div></article>
+<article><h3><bdi>陈安</bdi></h3><div class="steps">
+<div class="on"><span>R01</span><b>03</b></div>
+<div class="on"><span>R02</span><b>04</b></div>
+<div class="on"><span>R03</span><b>01</b></div>
+<div class="on"><span>R04</span><b>03</b></div>
+</div></article>
+</div>
+<footer><span>FAIRCOIL / 14 PEOPLE</span><span>05 / 05</span></footer></section>
+</main></body></html>
