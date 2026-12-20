@@ -28,6 +28,29 @@ def cli(*args, data=b""):
 
 
 class CliTests(TestCase):
+    def test_root_help_is_chinese_and_keeps_commands(self):
+        result = cli("--help")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("离线多轮分桌工具。".encode(), result.stdout)
+        self.assertIn("位置参数：".encode(), result.stdout)
+        self.assertIn("选项：".encode(), result.stdout)
+        self.assertIn("显示版本号并退出".encode(), result.stdout)
+        self.assertIn("plan         生成分桌方案".encode(), result.stdout)
+        self.assertIn("verify       核验 JSON 方案".encode(), result.stdout)
+        self.assertNotIn(b"show program's version number", result.stdout)
+
+    def test_subcommand_help_is_chinese_and_keeps_options(self):
+        for command, headings in (("plan", ("--format", "--output")), ("verify", ("schedule", "--seed"))):
+            with self.subTest(command=command):
+                result = cli(command, "--help")
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertIn("位置参数：".encode(), result.stdout)
+                self.assertIn("选项：".encode(), result.stdout)
+                self.assertIn("显示此帮助信息并退出".encode(), result.stdout)
+                self.assertTrue(all(option.encode() in result.stdout for option in headings))
+                self.assertNotIn(b"positional arguments:", result.stdout)
+                self.assertNotIn(b"options:", result.stdout)
+
     def test_version(self):
         self.assertIn(b"faircoil 0.1.0", cli("--version").stdout)
 

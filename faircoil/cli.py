@@ -20,23 +20,38 @@ def _seed(value: str) -> int:
     return result
 
 
+class _ChineseHelpParser(argparse.ArgumentParser):
+    """Translate argparse's generated help while preserving its CLI contract."""
+
+    def format_help(self) -> str:
+        text = super().format_help()
+        for english, chinese in (
+            ("positional arguments:", "位置参数："),
+            ("options:", "选项："),
+            ("show this help message and exit", "显示此帮助信息并退出"),
+            ("show program's version number and exit", "显示版本号并退出"),
+        ):
+            text = text.replace(english, chinese)
+        return text
+
+
 def _parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(prog="faircoil", description="Offline multi-round table planner.")
+    p = _ChineseHelpParser(prog="faircoil", description="离线多轮分桌工具。")
     p.add_argument("--version", action="version", version="%(prog)s " + __version__)
     sub = p.add_subparsers(dest="command", required=True)
-    for name, help_text in (("plan", "create a schedule"), ("verify", "audit a JSON schedule")):
+    for name, help_text in (("plan", "生成分桌方案"), ("verify", "核验 JSON 方案")):
         action = sub.add_parser(name, help=help_text)
-        action.add_argument("event", help="event JSON, or - for stdin")
-        action.add_argument("--seed", type=_seed, help="override event seed")
+        action.add_argument("event", help="活动 JSON；使用 - 从标准输入读取")
+        action.add_argument("--seed", type=_seed, help="覆盖活动中的随机种子")
         if name == "plan":
             action.add_argument(
                 "--format",
                 choices=["json", "csv", "html", "markdown", "md"],
-                help="default: output suffix or JSON",
+                help="默认按输出文件扩展名选择；未指定文件时为 JSON",
             )
-            action.add_argument("-o", "--output", type=Path, help="new file only (default: stdout)")
+            action.add_argument("-o", "--output", type=Path, help="仅新建文件（默认输出到标准输出）")
         else:
-            action.add_argument("schedule", help="schedule JSON, or - for stdin")
+            action.add_argument("schedule", help="排班 JSON；使用 - 从标准输入读取")
     return p
 
 
