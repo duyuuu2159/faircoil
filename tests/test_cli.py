@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 from unittest import TestCase
 
 from faircoil import parse, solve
-from faircoil.export import as_csv, as_html, as_json
+from faircoil.export import as_csv, as_html, as_json, as_markdown
 
 ROOT = Path(__file__).resolve().parents[1]
 DEMO = ROOT / "examples" / "book-club.json"
@@ -55,7 +55,7 @@ class CliTests(TestCase):
 
     def test_file_formats(self):
         with TemporaryDirectory() as folder:
-            for fmt in ("csv", "json", "html"):
+            for fmt in ("csv", "json", "html", "markdown", "md"):
                 target = Path(folder) / ("新排班." + fmt)
                 result = cli("plan", DEMO, "-o", target)
                 self.assertEqual(result.returncode, 0, result.stderr)
@@ -95,6 +95,23 @@ class CliTests(TestCase):
 
 
 class ExportTests(TestCase):
+    def test_markdown_escapes_user_text_and_disambiguates_duplicate_names(self):
+        event = parse(
+            {
+                "title": "Review | Q1 <script>",
+                "participants": [
+                    {"id": "left|a", "name": "Same*"},
+                    {"id": "right", "name": "Same*"},
+                    "Bob",
+                ],
+                "groups": 1,
+            }
+        )
+        report = as_markdown(solve(event))
+        self.assertIn(r"# Review \| Q1 &lt;script&gt;", report)
+        self.assertIn(r"Same\* (left\|a)、Same\* (right)、Bob", report)
+        self.assertNotIn("<script>", report)
+
     def test_html_escapes_all_user_fields(self):
         e = parse(
             {

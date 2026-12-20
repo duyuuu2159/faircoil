@@ -14,6 +14,7 @@ Python 3.10+, **no runtime dependencies**. Run from this checkout or install the
 
 ```console
 python -m faircoil plan examples/book-club.json -o schedule.json
+python -m faircoil plan examples/book-club.json -o schedule.md
 python -m faircoil verify examples/book-club.json schedule.json
 python -m faircoil plan examples/book-club.json -o tables.html
 python -m faircoil plan examples/book-club.json -o seats.csv
@@ -21,8 +22,9 @@ python -m faircoil plan examples/book-club.json -o seats.csv
 
 Open [the sample HTML](docs/print.html) locally and print the round sheets; cut along the dotted lines on the route cards. Table numbers appear below each round label. **休** means a bye. This layout uses Chinese and English labels, with system fonts. Large rosters or long names can span pages.
 
-- `-o` creates **new files only**; choose a new path to rerun. Format follows the extension, or use `--format json|csv|html`. Without `-o`, JSON goes to stdout by default. Use `-` in place of one input to read stdin.
+- `-o` creates **new files only**; choose a new path to rerun. Format follows the extension, or use `--format json|csv|html|markdown`. `.md` and `.markdown` both work. Without `-o`, JSON goes to stdout by default. Use `-` in place of one input to read stdin.
 - JSON is the lossless interchange format. The [CSV](docs/assignments.csv) has one row per participant per round, UTF-8 BOM on disk, and an apostrophe before ID/name values beginning with common spreadsheet formula markers. Import columns as text for fidelity.
+- Markdown is a compact chat/issue-friendly round table, with the seed and pair-quality counts. Duplicate display names include their IDs. Names and titles are escaped for Markdown tables; the output still contains personal data, so check it before sharing.
 - HTML is a standalone, escaped, script-free document. It shows IDs to distinguish identical display names. Outputs still contain personal data: share them carefully. The original avoid list and historical weights are not embedded in exports.
 - Fix the roster order, seed, event settings, Python version and FairCoil version for reproducibility. Override `--seed` on both commands when comparing candidates.
 
@@ -68,12 +70,13 @@ For unblocked pairs with zero historical costs and at most one bye, the [circle 
 
 ```python
 from faircoil import parse, solve, verify
-from faircoil.export import as_html
+from faircoil.export import as_html, as_markdown
 
 event = parse({"participants": ["Jo", "Lea", "Kai", "Rin"], "groups": 2, "rounds": 3})
 schedule = solve(event)
 assert verify(event, schedule)["unique_pairs"] == 6
 html = as_html(schedule)
+markdown = as_markdown(schedule)
 ```
 
 ## Contribute

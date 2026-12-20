@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Any
 
 from . import FairCoilError, Impossible, SearchLimit, __version__, parse, solve, verify
-from .export import as_csv, as_html, as_json
+from .export import as_csv, as_html, as_json, as_markdown
 
 
 def _seed(value: str) -> int:
@@ -30,7 +30,9 @@ def _parser() -> argparse.ArgumentParser:
         action.add_argument("--seed", type=_seed, help="override event seed")
         if name == "plan":
             action.add_argument(
-                "--format", choices=["json", "csv", "html"], help="default: output suffix or JSON"
+                "--format",
+                choices=["json", "csv", "html", "markdown", "md"],
+                help="default: output suffix or JSON",
             )
             action.add_argument("-o", "--output", type=Path, help="new file only (default: stdout)")
         else:
@@ -65,9 +67,11 @@ def main(argv: list[str] | None = None) -> int:
             sys.stdout.buffer.write(as_json({"valid": True, "quality": scores}).encode())
             return 0
         fmt = args.format or (args.output.suffix[1:].lower() if args.output else "json")
-        formats = {"json": as_json, "csv": as_csv, "html": as_html}
+        if fmt == "md":
+            fmt = "markdown"
+        formats = {"json": as_json, "csv": as_csv, "html": as_html, "markdown": as_markdown}
         if fmt not in formats:
-            raise FairCoilError("unknown output extension; specify --format json, csv or html")
+            raise FairCoilError("unknown output extension; specify --format json, csv, html or markdown")
         plan = solve(event)
         verify(event, plan)
         payload = formats[fmt](plan).encode(

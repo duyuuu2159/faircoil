@@ -34,6 +34,64 @@ def as_csv(plan: dict[str, Any]) -> str:
     return stream.getvalue()
 
 
+def _markdown_cell(value: str) -> str:
+    """Keep user-controlled titles and names inside one Markdown table cell."""
+    return (
+        value.replace("&", "&amp;")
+        .replace("<", "&lt;")
+        .replace(">", "&gt;")
+        .replace("\\", "\\\\")
+        .replace("|", r"\|")
+        .replace("\r", "")
+        .replace("\n", "<br>")
+        .replace("`", r"\`")
+        .replace("*", r"\*")
+        .replace("_", r"\_")
+        .replace("[", r"\[")
+        .replace("]", r"\]")
+    )
+
+
+def as_markdown(plan: dict[str, Any]) -> str:
+    """Render tables and byes in a compact, copyable Markdown report."""
+    names: dict[str, str] = plan["participants"]
+    duplicates = Counter(names.values())
+
+    def label(pid: str) -> str:
+        name = _markdown_cell(names[pid])
+        return f"{name} ({_markdown_cell(pid)})" if duplicates[names[pid]] > 1 else name
+
+    lines = [
+        f"# {_markdown_cell(plan['title'])}",
+        "",
+        f"- 参与人数：{len(names)}",
+        f"- 轮数：{len(plan['rounds'])}",
+        f"- 随机种子：{plan.get('seed', 0)}",
+        f"- 排桌方式：{_markdown_cell(plan.get('method', 'unknown'))}",
+    ]
+    quality = plan.get("quality", {})
+    if quality:
+        lines.extend([
+            f"- 新相遇组合：{quality.get('new_pairs', 0)}",
+            f"- 重复相遇次数：{quality.get('repeat_meetings', 0)}",
+        ])
+    for round_number, row in enumerate(plan["rounds"], 1):
+        lines.extend([
+            "",
+            f"## 第 {round_number} 轮",
+            "",
+            "| 桌号 | 参与者 |",
+            "|---:|---|",
+        ])
+        for table_number, group in enumerate(row["groups"], 1):
+            members = "、".join(label(pid) for pid in group)
+            lines.append(f"| {table_number} | {members} |")
+        if row["byes"]:
+            members = "、".join(label(pid) for pid in row["byes"])
+            lines.append(f"| 轮空 | {members} |")
+    return "\n".join(lines) + "\n"
+
+
 _STYLE = """
 :root{--paper:#faf9f3;--ink:#1e302e;--teal:#025f52;--line:#d1d7cc;--accent:#a13f21}
 *{box-sizing:border-box}
