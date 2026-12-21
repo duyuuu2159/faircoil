@@ -90,6 +90,44 @@ class CliTests(TestCase):
                 if fmt == "csv":
                     self.assertTrue(target.read_bytes().startswith(b"\xef\xbb\xbf"))
 
+    def test_readme_quick_start_commands_are_runnable(self):
+        guide = (ROOT / "README.zh-CN.md").read_text(encoding="utf-8")
+        with TemporaryDirectory() as folder:
+            output = Path(folder)
+            commands = (
+                (
+                    "python -m faircoil plan examples/book-club.json -o schedule.json",
+                    ("plan", DEMO, "-o", output / "schedule.json"),
+                ),
+                (
+                    "python -m faircoil plan examples/book-club.json -o schedule.md",
+                    ("plan", DEMO, "-o", output / "schedule.md"),
+                ),
+                (
+                    "python -m faircoil verify examples/book-club.json schedule.json",
+                    ("verify", DEMO, output / "schedule.json"),
+                ),
+                (
+                    "python -m faircoil plan examples/book-club.json -o tables.html",
+                    ("plan", DEMO, "-o", output / "tables.html"),
+                ),
+                (
+                    "python -m faircoil plan examples/book-club.json -o seats.csv",
+                    ("plan", DEMO, "-o", output / "seats.csv"),
+                ),
+            )
+            for documented, args in commands:
+                with self.subTest(command=documented):
+                    self.assertIn(documented, guide)
+                    result = cli(*args)
+                    self.assertEqual(result.returncode, 0, result.stderr.decode("utf-8"))
+
+            verification = cli("verify", DEMO, output / "schedule.json")
+            self.assertTrue(json.loads(verification.stdout)["valid"])
+            self.assertIn(b"# ", (output / "schedule.md").read_bytes())
+            self.assertIn(b"<!doctype html>", (output / "tables.html").read_bytes().lower())
+            self.assertTrue((output / "seats.csv").read_bytes().startswith(b"\xef\xbb\xbf"))
+
     def test_bom_is_accepted(self):
         data = b"\xef\xbb\xbf" + DEMO.read_bytes()
         self.assertEqual(cli("plan", "-", data=data).returncode, 0)
