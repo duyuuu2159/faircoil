@@ -6,6 +6,7 @@ import argparse
 import json
 import sys
 from dataclasses import replace
+from io import TextIOWrapper
 from pathlib import Path
 from typing import Any
 
@@ -43,15 +44,21 @@ def _parser() -> argparse.ArgumentParser:
         action = sub.add_parser(name, help=help_text)
         action.add_argument("event", help="活动 JSON；使用 - 从标准输入读取")
         action.add_argument("--seed", type=_seed, help="覆盖活动中的随机种子")
-        action.add_argument("--lang", choices=("en", "zh", "zh-CN"), default="en",
-                            help="用 --lang zh 在标准错误流显示中文摘要；不改变方案内容")
+        action.add_argument(
+            "--lang",
+            choices=("en", "zh", "zh-CN"),
+            default="en",
+            help="用 --lang zh 在标准错误流显示中文摘要；不改变方案内容",
+        )
         if name == "plan":
             action.add_argument(
                 "--format",
                 choices=["json", "csv", "html", "markdown", "md"],
                 help="默认按输出文件扩展名选择；未指定文件时为 JSON",
             )
-            action.add_argument("-o", "--output", type=Path, help="仅新建文件（默认输出到标准输出）")
+            action.add_argument(
+                "-o", "--output", type=Path, help="仅新建文件（默认输出到标准输出）"
+            )
         else:
             action.add_argument("schedule", help="排班 JSON；使用 - 从标准输入读取")
     return p
@@ -72,8 +79,10 @@ def _load(path: str) -> Any:
 
 
 def _summary(scores: dict[str, Any], rounds: int) -> str:
-    return (f"核验通过：共 {rounds} 轮，新相遇 {scores['new_pairs']} 对，"
-            f"重复相遇 {scores['repeat_meetings']} 次，轮空次数极差 {scores['bye_spread']}。")
+    return (
+        f"核验通过：共 {rounds} 轮，新相遇 {scores['new_pairs']} 对，"
+        f"重复相遇 {scores['repeat_meetings']} 次，轮空次数极差 {scores['bye_spread']}。"
+    )
 
 
 def _write_note(text: str) -> None:
@@ -81,6 +90,11 @@ def _write_note(text: str) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
+    # argparse writes help before parse_args returns. Keep redirected help
+    # consistent with our UTF-8 reports on Windows, including legacy locales.
+    for stream in (sys.stdout, sys.stderr):
+        if isinstance(stream, TextIOWrapper):
+            stream.reconfigure(encoding="utf-8", errors="backslashreplace")
     args = _parser().parse_args(argv)
     zh = args.lang != "en"
     try:
@@ -100,7 +114,9 @@ def main(argv: list[str] | None = None) -> int:
             fmt = "markdown"
         formats = {"json": as_json, "csv": as_csv, "html": as_html, "markdown": as_markdown}
         if fmt not in formats:
-            raise FairCoilError("unknown output extension; specify --format json, csv, html or markdown")
+            raise FairCoilError(
+                "unknown output extension; specify --format json, csv, html or markdown"
+            )
         plan = solve(event)
         scores = verify(event, plan)
         payload = formats[fmt](plan).encode(
@@ -117,12 +133,16 @@ def main(argv: list[str] | None = None) -> int:
     except Impossible as exc:
         message, code = "infeasible: " + str(exc), 3
         if zh:
-            message = (f"无法分桌：桌位 {event.sizes}、每轮轮空 {event.off} 人与回避条件无法同时满足。"
-                       f"请检查回避名单和最小桌人数。详情：{exc}")
+            message = (
+                f"无法分桌：桌位 {event.sizes}、每轮轮空 {event.off} 人与回避条件无法同时满足。"
+                f"请检查回避名单和最小桌人数。详情：{exc}"
+            )
     except SearchLimit as exc:
         message, code = "search limit: " + str(exc), 4
         if zh:
-            message = f"已达搜索上限，尚不能判断是否有解。请调高 node_limit 或更换 --seed。详情：{exc}"
+            message = (
+                f"已达搜索上限，尚不能判断是否有解。请调高 node_limit 或更换 --seed。详情：{exc}"
+            )
     except FileExistsError as exc:
         message, code = f"refusing to overwrite {exc.filename!r}", 2
         if zh:

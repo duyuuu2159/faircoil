@@ -40,7 +40,10 @@ class CliTests(TestCase):
         self.assertNotIn(b"show program's version number", result.stdout)
 
     def test_subcommand_help_is_chinese_and_keeps_options(self):
-        for command, headings in (("plan", ("--format", "--output")), ("verify", ("schedule", "--seed"))):
+        for command, headings in (
+            ("plan", ("--format", "--output")),
+            ("verify", ("schedule", "--seed")),
+        ):
             with self.subTest(command=command):
                 result = cli(command, "--help")
                 self.assertEqual(result.returncode, 0, result.stderr)

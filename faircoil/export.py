@@ -71,18 +71,22 @@ def as_markdown(plan: dict[str, Any]) -> str:
     ]
     quality = plan.get("quality", {})
     if quality:
-        lines.extend([
-            f"- 新相遇组合：{quality.get('new_pairs', 0)}",
-            f"- 重复相遇次数：{quality.get('repeat_meetings', 0)}",
-        ])
+        lines.extend(
+            [
+                f"- 新相遇组合：{quality.get('new_pairs', 0)}",
+                f"- 重复相遇次数：{quality.get('repeat_meetings', 0)}",
+            ]
+        )
     for round_number, row in enumerate(plan["rounds"], 1):
-        lines.extend([
-            "",
-            f"## 第 {round_number} 轮",
-            "",
-            "| 桌号 | 参与者 |",
-            "|---:|---|",
-        ])
+        lines.extend(
+            [
+                "",
+                f"## 第 {round_number} 轮",
+                "",
+                "| 桌号 | 参与者 |",
+                "|---:|---|",
+            ]
+        )
         for table_number, group in enumerate(row["groups"], 1):
             members = "、".join(label(pid) for pid in group)
             lines.append(f"| {table_number} | {members} |")
