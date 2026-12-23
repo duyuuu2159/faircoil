@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 from unittest import TestCase
 
 from faircoil import parse, solve
-from faircoil.export import as_csv, as_html, as_json
+from faircoil.export import as_csv, as_html, as_json, as_markdown
 
 ROOT = Path(__file__).resolve().parents[1]
 DEMO = ROOT / "examples" / "book-club.json"
@@ -28,6 +28,29 @@ def cli(*args, data=b""):
 
 
 class CliTests(TestCase):
+    def test_root_help_is_chinese_and_keeps_commands(self):
+        result = cli("--help")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("离线多轮分桌工具。".encode(), result.stdout)
+        self.assertIn("位置参数：".encode(), result.stdout)
+        self.assertIn("选项：".encode(), result.stdout)
+        self.assertIn("显示版本号并退出".encode(), result.stdout)
+        self.assertIn("plan         生成分桌方案".encode(), result.stdout)
+        self.assertIn("verify       核验 JSON 方案".encode(), result.stdout)
+        self.assertNotIn(b"show program's version number", result.stdout)
+
+    def test_subcommand_help_is_chinese_and_keeps_options(self):
+        for command, headings in (("plan", ("--format", "--output")), ("verify", ("schedule", "--seed"))):
+            with self.subTest(command=command):
+                result = cli(command, "--help")
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertIn("位置参数：".encode(), result.stdout)
+                self.assertIn("选项：".encode(), result.stdout)
+                self.assertIn("显示此帮助信息并退出".encode(), result.stdout)
+                self.assertTrue(all(option.encode() in result.stdout for option in headings))
+                self.assertNotIn(b"positional arguments:", result.stdout)
+                self.assertNotIn(b"options:", result.stdout)
+
     def test_version(self):
         self.assertIn(b"faircoil 0.1.0", cli("--version").stdout)
 
@@ -55,7 +78,7 @@ class CliTests(TestCase):
 
     def test_file_formats(self):
         with TemporaryDirectory() as folder:
-            for fmt in ("csv", "json", "html"):
+            for fmt in ("csv", "json", "html", "markdown", "md"):
                 target = Path(folder) / ("新排班." + fmt)
                 result = cli("plan", DEMO, "-o", target)
                 self.assertEqual(result.returncode, 0, result.stderr)
@@ -95,6 +118,23 @@ class CliTests(TestCase):
 
 
 class ExportTests(TestCase):
+    def test_markdown_escapes_user_text_and_disambiguates_duplicate_names(self):
+        event = parse(
+            {
+                "title": "Review | Q1 <script>",
+                "participants": [
+                    {"id": "left|a", "name": "Same*"},
+                    {"id": "right", "name": "Same*"},
+                    "Bob",
+                ],
+                "groups": 1,
+            }
+        )
+        report = as_markdown(solve(event))
+        self.assertIn(r"# Review \| Q1 &lt;script&gt;", report)
+        self.assertIn(r"Same\* (left\|a)、Same\* (right)、Bob", report)
+        self.assertNotIn("<script>", report)
+
     def test_html_escapes_all_user_fields(self):
         e = parse(
             {
