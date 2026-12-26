@@ -1,3 +1,5 @@
+> **Development has moved.** [Open the maintained project](https://github.com/duyuuu2159/opensource-lab/tree/main/kits/faircoil). This repository preserves the original versions and history.
+
 # FairCoil
 
 [简体中文](README.zh-CN.md) · [Algorithm & scorecard](docs/ALGORITHM.md) · [Example event](examples/book-club.json)

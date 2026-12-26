@@ -1,3 +1,5 @@
+> **维护地址已变更。** [查看新版源码和文档](https://github.com/duyuuu2159/opensource-lab/blob/main/kits/faircoil/README.zh-CN.md) · 本仓库保留原有版本与提交记录。
+
 # FairCoil · 多轮分桌与个人路线卡
 
 [English](README.md) · [算法与指标](docs/ALGORITHM.md) · [输入示例](examples/book-club.json)
